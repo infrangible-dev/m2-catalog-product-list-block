@@ -98,13 +98,18 @@ class ProductRenderer
     /**
      * Tells whether a product can be added to the cart without selecting options.
      *
+     * Magento also allows it for configurable products whose attributes are shown as swatches in lists of categories,
+     * but this list has no swatches.
+     *
      * @param Product $product
      *
      * @return bool
      */
     public function isDirectlyAddable(Product $product): bool
     {
-        return $product->getTypeInstance()->isPossibleBuyFromList($product);
+        $typeInstance = $product->getTypeInstance();
+
+        return ! $typeInstance->isComposite($product) && $typeInstance->isPossibleBuyFromList($product);
     }
 
     /**
