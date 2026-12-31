@@ -1,0 +1,43 @@
+{
+    "name": "infrangible/m2-catalog-product-list-block",
+    "description": "Base for modules that show a list of products on a page, such as recommendations.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "Magento",
+        "Magento 2",
+        "Adobe Commerce",
+        "Product list",
+        "Product recommendations",
+        "Catalog"
+    ],
+    "homepage": "https://www.infrangible.dev/modules/catalog-product-list-block",
+    "authors": [
+        {
+            "name": "Andreas Knollmann",
+            "email": "a.knollmann@seak.dev",
+            "homepage": "https://www.seak.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "fewedev/base": "~2.4.3",
+        "infrangible/m2-foundation": "~3.0.3",
+        "magento/framework": "~103.0.6",
+        "magento/module-catalog": "~104.0.6",
+        "magento/module-checkout": "~100.4.6"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Infrangible\\CatalogProductListBlock\\": "src"
+        }
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
+    }
+}
