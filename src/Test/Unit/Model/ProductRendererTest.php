@@ -14,6 +14,7 @@ use FeWeDev\Base\Variables;
 use Infrangible\CatalogProductListBlock\Model\ProductRenderer;
 use Magento\Catalog\Block\Product\ImageFactory;
 use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Magento\Catalog\Helper\Output;
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\Product\Type\AbstractType;
 use Magento\Checkout\Helper\Cart;
@@ -49,6 +50,7 @@ class ProductRendererTest extends TestCase
             $this->createStub(ImageFactory::class),
             $this->createStub(ReviewRendererInterface::class),
             $this->createStub(Cart::class),
+            $this->createStub(Output::class),
             new Variables()
         );
 

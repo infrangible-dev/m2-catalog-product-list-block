@@ -37,7 +37,7 @@ $titleId = 'title-' . str_replace('.', '-', (string)$block->getNameInLayout());
                             <div class="product details product-item-details">
                                 <strong class="product name product-item-name">
                                     <a href="<?= $escaper->escapeUrl($url) ?>" class="product-item-link">
-                                        <?= $escaper->escapeHtml($product->getName()) ?>
+                                        <?= /* @noEscape */ $block->getNameHtml($product) ?>
                                     </a>
                                 </strong>
                                 <?= /* @noEscape */ $block->getReviewsHtml($product) ?>

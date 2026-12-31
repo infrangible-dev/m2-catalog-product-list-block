@@ -121,6 +121,22 @@ abstract class Products extends Template implements IdentityInterface
     }
 
     /**
+     * Returns the name of a product.
+     *
+     * @param Product $product
+     *
+     * @return string
+     */
+    public function getNameHtml(Product $product): string
+    {
+        try {
+            return $this->productRenderer->getNameHtml($product);
+        } catch (LocalizedException) {
+            return $this->_escaper->escapeHtml((string)$product->getName());
+        }
+    }
+
+    /**
      * Returns the rating of a product, or an empty string without reviews.
      *
      * @param Product $product

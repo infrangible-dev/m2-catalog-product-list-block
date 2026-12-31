@@ -13,9 +13,11 @@ namespace Infrangible\CatalogProductListBlock\Model;
 use FeWeDev\Base\Variables;
 use Magento\Catalog\Block\Product\ImageFactory;
 use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Magento\Catalog\Helper\Output;
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Pricing\Price\FinalPrice;
 use Magento\Checkout\Helper\Cart;
+use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Pricing\Render;
 use Magento\Framework\View\LayoutInterface;
 
@@ -31,12 +33,14 @@ class ProductRenderer
      * @param ImageFactory $imageFactory
      * @param ReviewRendererInterface $reviewRenderer
      * @param Cart $cartHelper
+     * @param Output $outputHelper
      * @param Variables $variables
      */
     public function __construct(
         protected ImageFactory $imageFactory,
         protected ReviewRendererInterface $reviewRenderer,
         protected Cart $cartHelper,
+        protected Output $outputHelper,
         protected Variables $variables
     ) {
     }
@@ -51,6 +55,21 @@ class ProductRenderer
     public function getImageHtml(Product $product): string
     {
         return $this->imageFactory->create($product, self::IMAGE_ID, [])->toHtml();
+    }
+
+    /**
+     * Returns the name like the lists of categories, so that other modules can extend it.
+     *
+     * @param Product $product
+     *
+     * @return string
+     * @throws LocalizedException
+     */
+    public function getNameHtml(Product $product): string
+    {
+        return $this->variables->stringValueOrDefault(
+            $this->outputHelper->productAttribute($product, $product->getName(), 'name')
+        );
     }
 
     /**

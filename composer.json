@@ -2,7 +2,7 @@
     "name": "infrangible/m2-catalog-product-list-block",
     "description": "Base for modules that show a list of products on a page, such as recommendations.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "keywords": [
         "Magento",
