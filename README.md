@@ -55,6 +55,9 @@ template `Infrangible_CatalogProductListBlock::products.phtml`.
 
 The template is made for Luma and themes based on it.
 
+For the Hyvä theme:
+[Infrangible Catalog Product List Block Hyvä](https://www.infrangible.dev/modules/catalog-product-list-block-hyva).
+
 ## Installation
 
 The module is installed with the modules that need it. To install it alone:
